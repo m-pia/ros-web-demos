@@ -1,31 +1,40 @@
-# Tech Testbed: Next.js 15, React 19, Tailwind CSS v4
+# ros-web-demos
 
-이 프로젝트는 TypeScript를 사용하여 새로운 웹 기술을 테스트하고 학습하기 위한 최첨단 Next.js 프로젝트입니다.
+브라우저에서 ROS 2 토픽, 서비스, 액션을 다뤄 보는 웹 데모 모음입니다.
+TensorFlow.js, React 19, Tailwind CSS v4 데모도 함께 있습니다.
 
-## ✨ 주요 기능
+[test.m-pia.com](https://test.m-pia.com)에서 바로 볼 수 있습니다.
 
-- **Next.js 15:** 최신 앱 라우터와 서버 컴포넌트를 활용합니다.
-- **React 19:** 새로운 동시성 기능을 사용합니다.
-- **Tailwind CSS v4:** 차세대 CSS 프레임워크를 사용합니다.
-- **TypeScript:** 강력한 타입 시스템을 적용합니다.
-- **ESLint 9:** 최신 코드 품질 규칙을 적용합니다.
+![토픽 뷰어 화면. 연결 주소, 토픽 구독과 발행, 로그 칸이 있습니다.](docs/topic-viewer.png)
 
-## 🚀 데모
+## ROS 데모
 
-- **/tensorflow:** 클라이언트 측 및 서버 측에서 TensorFlow.js 모델을 실행합니다.
-- **/ros:** `roslibjs`를 사용하여 ROS 2와 통신합니다.
+`roslibjs`로 WebSocket 서버에 연결합니다.
+기본 주소는 `ws://localhost:9090`이라 ROS 쪽 서버를 먼저 켜야 합니다.
 
-## 💡 시작하기
+| 데모 | 하는 일 | 경로 |
+| --- | --- | --- |
+| 토픽 뷰어 | 토픽을 구독하고 메시지를 발행합니다. | `/demos/ros/topic-viewer` |
+| 서비스 콜러 | 서비스를 호출하고 응답을 봅니다. | `/demos/ros/service-caller` |
+| 파라미터 뷰어 | 파라미터를 보고 바꿉니다. | `/demos/ros/parameter-viewer` |
+| 액션 콜러 | 액션을 호출하고 피드백과 결과를 봅니다. | `/demos/ros/action-caller` |
+| 동적 재설정 | 노드의 파라미터를 실행 중에 바꿉니다. | `/demos/ros/dynamic-reconfiguration` |
+| 2D 뷰 | `ros2djs`로 2D 지도를 그립니다. | `/demos/ros/2d-view` |
+| 3D 뷰 | `ros3djs`로 로봇 모델을 그립니다. | `/demos/ros/3d-view` |
 
-1. **종속성 설치:**
-   ```bash
-   npm install
-   ```
+## 그 밖의 데모
 
-2. **개발 서버 실행:**
-   ```bash
-   npm run dev
-   ```
+| 분류 | 데모 | 경로 |
+| --- | --- | --- |
+| TensorFlow.js | 선형 회귀, 이미지 분류, 객체 탐지, 질의응답 | `/demos/tensorflow` |
+| React 19 | `useOptimistic`, `useActionState`, `useFormStatus`, `use` | `/demos/react` |
+| Tailwind CSS v4 | JIT 엔진, 임의의 값, 컨테이너 쿼리, 애니메이션 | `/demos/tailwind` |
 
-3. **브라우저에서 열기:**
-   [http://localhost:3000](http://localhost:3000)
+## 실행하기
+
+```bash
+npm install
+npm run dev
+```
+
+브라우저에서 [http://localhost:3000](http://localhost:3000)을 엽니다.
