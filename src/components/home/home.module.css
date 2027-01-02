@@ -1,0 +1,529 @@
+.home {
+  --bg: #14111c;
+  --panel: #1f1a2b;
+  --line: #3a3250;
+  --ink: #f3f0fa;
+  --soft: #b9b0cd;
+  --mint: #40f5c8;
+  --on-mint: #08251d;
+  --hot: #ff9a5c;
+  --paper: #ece8f5;
+  --paper-ink: #1c1629;
+  --mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 var(--font-plex-sans-kr), 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  word-break: keep-all;
+  overflow-x: clip;
+}
+
+.home * {
+  min-width: 0;
+}
+
+.home [hidden] {
+  display: none;
+}
+
+.wrap {
+  max-width: 1240px;
+  margin: auto;
+  padding-inline: max(16px, 3vw);
+}
+
+.home h1 {
+  font-size: clamp(30px, 4.2vw, 46px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.home h2 {
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.home button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+.home button:hover {
+  border-color: var(--mint);
+}
+
+.home button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.home :focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 2px;
+}
+
+.home .primary {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: var(--on-mint);
+  font-weight: 600;
+}
+
+/* 제목과 전환 버튼 */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 40px;
+  padding-block: 22px 20px;
+}
+
+.top p {
+  color: var(--soft);
+  max-width: 52ch;
+  margin-top: 8px;
+}
+
+.segment {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 3px;
+  background: var(--panel);
+}
+
+.segment button {
+  border: 0;
+  border-radius: 7px;
+  color: var(--soft);
+}
+
+.segment button[aria-pressed='true'] {
+  background: var(--mint);
+  color: var(--on-mint);
+  font-weight: 600;
+}
+
+/* 작업 화면 */
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel);
+  scroll-margin-top: 16px;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+}
+
+.view {
+  position: relative;
+  flex: none;
+  aspect-ratio: 3 / 2;
+  background: var(--paper);
+  touch-action: manipulation;
+}
+
+.view canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map {
+  cursor: crosshair;
+}
+
+.three {
+  cursor: grab;
+  touch-action: none;
+}
+
+.hint {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: #14111ce8;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.drive {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.home .driveKey {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 48px;
+  padding: 0;
+  touch-action: none;
+  user-select: none;
+}
+
+.home .driveKey[data-held='true'] {
+  background: var(--mint);
+  color: var(--on-mint);
+}
+
+.driveKey svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.home .stop {
+  height: 48px;
+  padding-inline: 18px;
+  border-color: var(--hot);
+  color: var(--hot);
+}
+
+.drive .segment {
+  margin-left: auto;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+  min-height: 52px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 0 4px;
+  color: var(--soft);
+}
+
+.tabs button:focus-visible {
+  outline-offset: -3px;
+}
+
+.tabs button[aria-selected='true'] {
+  border-color: var(--mint);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.pane {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  flex: 1;
+  min-height: 372px;
+  padding: 16px;
+}
+
+.pane p {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.pane pre {
+  height: 196px;
+  overflow: auto;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 12px;
+  font: 13px/1.55 var(--mono);
+}
+
+.pane .command {
+  height: auto;
+  white-space: pre-wrap;
+}
+
+.rows {
+  display: grid;
+  gap: 6px;
+}
+
+.rows button,
+.rows a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.rows button {
+  font-family: var(--mono);
+}
+
+.rows a {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.rows a:hover {
+  border-color: var(--mint);
+}
+
+.rows small {
+  color: var(--soft);
+  font-size: 13px;
+}
+
+.rows button[aria-pressed='true'] {
+  border-color: var(--mint);
+  background: #40f5c814;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+
+.number {
+  display: grid;
+  gap: 4px;
+  width: 104px;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.number input {
+  width: 100%;
+  height: 44px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.param {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 12px;
+  font: 14px/1.6 var(--mono);
+}
+
+.param output {
+  color: var(--mint);
+}
+
+.param input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 32px;
+  accent-color: var(--mint);
+}
+
+.progress {
+  height: 10px;
+  background: var(--bg);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progress div {
+  height: 100%;
+  background: var(--hot);
+}
+
+.log {
+  min-height: 84px;
+  border-top: 1px solid var(--line);
+  padding: 10px 16px;
+  color: var(--soft);
+  font: 13px/1.6 var(--mono);
+}
+
+.log li:last-child {
+  color: var(--ink);
+}
+
+.note {
+  padding-top: 12px;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+/* 아래 목록 */
+.home section {
+  padding-block: clamp(44px, 6vw, 80px);
+  scroll-margin-top: 16px;
+}
+
+.lead {
+  max-width: 60ch;
+  margin: 10px 0 26px;
+  color: var(--soft);
+}
+
+.demoList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+}
+
+.demoList button {
+  display: grid;
+  grid-template-columns: 8em 1fr;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 14px 4px;
+  text-align: left;
+}
+
+.demoList b {
+  font-weight: 600;
+}
+
+.demoList span {
+  color: var(--soft);
+}
+
+.demoList button:hover b {
+  color: var(--mint);
+}
+
+.home .lab {
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+.lab .lead {
+  color: #544a6b;
+}
+
+.labGroups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 40px;
+}
+
+.labGroups h3 {
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--paper-ink);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.labGroups a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  border-bottom: 1px solid #cdc5df;
+}
+
+.labGroups a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.home .lab :focus-visible {
+  outline-color: var(--paper-ink);
+}
+
+.home .rostore {
+  background: var(--mint);
+  color: var(--on-mint);
+}
+
+.rostore .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+
+.rostore p {
+  max-width: 56ch;
+  margin-top: 10px;
+}
+
+.rostore a {
+  background: var(--on-mint);
+  border-radius: 8px;
+  padding: 13px 22px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.home .rostore :focus-visible {
+  outline-color: var(--on-mint);
+}
+
+@media (max-width: 900px) {
+  .bench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .pane {
+    min-height: 0;
+  }
+
+  .demoList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .home .driveKey {
+    width: 48px;
+  }
+
+  .drive .segment {
+    margin-left: 0;
+  }
+
+  .labGroups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hint {
+    left: 8px;
+    top: 8px;
+    font-size: 13px;
+  }
+}
